@@ -3,6 +3,12 @@
   display: none;
 }
 
+// A named route has its own heading, and the editor its own text: the planner's intro only confuses there
+.center:has(.journey-planner[data-mode="route"]) article .el-p,
+.center:has(.journey-planner[data-mode="editor"]) article .el-p {
+  display: none;
+}
+
 .journey-planner {
   margin: 1.5rem 0;
 
@@ -33,7 +39,7 @@
     cursor: pointer;
 
     input {
-      margin-right: 0.35rem;
+      margin-inline: 0 0.35rem;
       accent-color: var(--secondary);
     }
   }
@@ -59,6 +65,72 @@
       background: none;
       color: var(--secondary);
     }
+  }
+
+  .jp-input {
+    font: inherit;
+    width: 100%;
+    max-width: 32rem;
+    box-sizing: border-box;
+    color: var(--dark);
+    background: var(--light);
+    border: 1px solid var(--gray);
+    border-radius: 6px;
+    padding: 0.35rem 0.6rem;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .jp-name-label {
+    display: block;
+    font-weight: 600;
+
+    .jp-input {
+      display: block;
+      margin-top: 0.3rem;
+    }
+  }
+
+  .jp-counter,
+  .jp-note {
+    color: var(--darkgray);
+    font-size: 0.9em;
+  }
+
+  .jp-saved {
+    list-style: none;
+    padding-left: 0;
+
+    li {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.3rem 0.9rem;
+      padding: 0.4rem 0;
+      border-bottom: 1px solid var(--lightgray);
+    }
+
+    li > a {
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .jp-link {
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.9em;
+    border: 0;
+    background: none;
+    color: var(--secondary);
+    text-decoration: underline;
+    padding: 0.2rem 0;
+  }
+
+  .jp-name {
+    margin-top: 0;
+    overflow-wrap: anywhere;
   }
 
   .jp-status {

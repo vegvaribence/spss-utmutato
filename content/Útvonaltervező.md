@@ -6,7 +6,9 @@ tipus: áttekintés
 
 Nem kell az egész útmutatót elolvasnod. Jelöld be, mire van szükséged a kurzusodhoz vagy a dolgozatodhoz, és megkapod a neked szóló jegyzeteket, a helyes sorrendben.
 
-**Oktatóknak:** jelöld be, amit a kurzus elvár, majd a *Link másolása* gombbal küldd el a linket a hallgatóknak. Ők pontosan ezt az útvonalat látják majd.
+**Hallgatóknak:** ha az oktatódtól kaptál linket, azt nyisd meg, mert abban a neked összeállított útvonal van. A böngésződ megjegyzi, de másik eszközön vagy böngészőben újra a linkre lesz szükséged.
+
+**Oktatóknak:** jelöld be, amit a kurzus elvár, majd a *Link másolása* gombbal küldd el a linket a hallgatóknak. Ők pontosan ezt az útvonalat látják majd. Ha jegyzetenként szeretnél válogatni, vagy nevet adnál az útvonalnak, válaszd az *Oktatóknak: saját útvonal készítése* gombot: az útvonalat elmentheted, és a linkjét elküldheted, például e-mailben.
 
 > [!utvonal-obsidian] Alap útvonal szakdolgozathoz
 > A weboldalon itt bejelölős útvonaltervező van. Obsidianban ezt az alap útvonalat kövesd:
