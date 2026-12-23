@@ -68,6 +68,9 @@ const STORAGE_KEY = "spss-utvonal";
 // Named routes: the teacher may pick any notes, ALWAYS and the other rules above do not apply.
 const SAVED_KEY = "spss-oktatoi-utvonalak"; // the teacher's saved routes
 const ACTIVE_KEY = "spss-kapott-utvonal"; // the named route the reader opened last
+// The route the reader is following: the note-nav plugin reads it for the Előző / Következő links.
+// name is null for the reader's own planner list.
+const FOLLOW_KEY = "spss-kovetett-utvonal";
 const MAX_NAME = 80;
 // -------------------------------------------------------
 
@@ -138,7 +141,7 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: 
 }
 
 type Route = { name: string; notes: string[] };
-type Draft = Route & { editing: string | null };
+type Draft = Route & { editing: string | null; dirty?: boolean };
 
 // an unfinished route survives a visit to another note
 let draft: Draft | null = null;
@@ -199,7 +202,7 @@ async function setup() {
   for (const slug in index) if ((index[slug]?.title ?? "").startsWith("4.0 ")) glossary = { slug, title: index[slug]!.title! };
 
   // ---- shared: the ordered reading list ----
-  function addList(parent: HTMLElement, list: string[]) {
+  function addList(parent: HTMLElement, list: string[], onOpen?: () => void) {
     if (glossary) {
       const tip = el("p", "jp-tip", "Ha egy szakkifejezés nem világos, nézd meg a ");
       const a = el("a", "internal", "Fogalomtárban") as HTMLAnchorElement;
@@ -221,6 +224,10 @@ async function setup() {
       const p = pages.get(n)!;
       const a = el("a", "internal", p.title) as HTMLAnchorElement;
       a.href = href(p.slug);
+      if (onOpen) {
+        a.addEventListener("click", onOpen);
+        a.addEventListener("auxclick", onOpen); // middle click: new tab
+      }
       li.appendChild(a);
       ol.appendChild(li);
     }
@@ -266,7 +273,8 @@ async function setup() {
       count ? `Oktatóknak: saját útvonalaim (${count})` : "Oktatóknak: saját útvonal készítése",
     );
     teacherBtn.addEventListener("click", () => {
-      draft ??= { name: "", notes: notesFor(codes).filter((n) => pages.has(n)), editing: null };
+      // only unsaved work is kept; otherwise the editor starts from the current tick boxes
+      if (!draft?.dirty) draft = { name: "", notes: notesFor(codes).filter((n) => pages.has(n)), editing: null };
       showEditor();
     });
     tools.append(copyBtn, resetBtn, teacherBtn, status);
@@ -305,7 +313,11 @@ async function setup() {
       result.innerHTML = "";
       const list = notesFor(codes).filter((n) => pages.has(n));
       result.appendChild(el("h3", undefined, `A te útvonalad: ${list.length} jegyzet, ebben a sorrendben`));
-      addList(result, list);
+      // opening a note from the list starts the route, changing the ticks updates a started one
+      const follow = () => void store(FOLLOW_KEY, { name: null, notes: list });
+      const current = load(FOLLOW_KEY) as { name?: unknown } | null;
+      if (current && current.name === null) follow();
+      addList(result, list, follow);
     }
 
     update();
@@ -319,6 +331,7 @@ async function setup() {
     // remembered, so the Útvonaltervező box leads back here; a teacher's own route is not
     const own = savedRoutes().some((r) => sameRoute(r, route));
     const remembered = !own && store(ACTIVE_KEY, route);
+    if (!own) store(FOLLOW_KEY, route);
 
     const list = route.notes.filter((n) => pages.has(n));
     box!.appendChild(el("h2", "jp-name", route.name));
@@ -336,11 +349,13 @@ async function setup() {
     const plan = el("button", "jp-btn jp-btn-secondary", "Saját útvonalat tervezek");
     plan.addEventListener("click", () => {
       store(ACTIVE_KEY, null);
+      store(FOLLOW_KEY, null);
       showPlanner();
     });
     const edit = el("button", "jp-btn jp-btn-secondary", "Oktatóknak: útvonal szerkesztése");
     edit.addEventListener("click", () => {
       store(ACTIVE_KEY, null);
+      store(FOLLOW_KEY, null);
       startEditing(route);
     });
     tools.append(plan, edit);
@@ -380,7 +395,11 @@ async function setup() {
     name.maxLength = MAX_NAME;
     name.placeholder = "pl. Kutatásmódszertan, 2027 tavasz";
     name.value = d.name;
-    name.addEventListener("input", () => (d.name = name.value));
+    name.addEventListener("input", () => {
+      d.name = name.value;
+      d.dirty = true;
+      labelButtons();
+    });
     nameLabel.appendChild(name);
     box!.appendChild(nameLabel);
 
@@ -408,6 +427,7 @@ async function setup() {
       cb.addEventListener("change", () => {
         if (cb.checked) picked.add(n);
         else picked.delete(n);
+        d.dirty = true;
         refresh();
       });
       lab.append(cb, document.createTextNode(" " + pages.get(n)!.title));
@@ -417,10 +437,11 @@ async function setup() {
     box!.appendChild(form);
 
     const tools = el("div", "jp-tools");
-    const saveBtn = el("button", "jp-btn", "💾 Mentés és link másolása");
+    const saveBtn = el("button", "jp-btn");
+    const renameBtn = el("button", "jp-btn jp-btn-secondary", "Átnevezés és link másolása");
     const newBtn = el("button", "jp-btn jp-btn-secondary", "Új, üres útvonal");
     const counter = el("span", "jp-counter");
-    tools.append(saveBtn, newBtn, counter);
+    tools.append(saveBtn, renameBtn, newBtn, counter);
     box!.appendChild(tools);
 
     const status = el("p", "jp-status", message);
@@ -449,13 +470,24 @@ async function setup() {
     }
     refresh();
 
+    // a new name on a saved route: by default it becomes a second route, the first one stays
+    function labelButtons() {
+      const other = d.editing !== null && cleanRoute(d.name, ["1.1"])?.name !== d.editing && d.name.trim() !== "";
+      saveBtn.textContent = other ? "💾 Mentés új útvonalként és link másolása" : "💾 Mentés és link másolása";
+      renameBtn.hidden = !other;
+    }
+    labelButtons();
+
     newBtn.addEventListener("click", () => {
       draft = { name: "", notes: [], editing: null };
       showEditor();
       box!.querySelector<HTMLInputElement>(".jp-name-label input")?.focus();
     });
 
-    saveBtn.addEventListener("click", async () => {
+    saveBtn.addEventListener("click", () => void save(false));
+    renameBtn.addEventListener("click", () => void save(true));
+
+    async function save(rename: boolean) {
       if (d.notes.length === 0) {
         status.textContent = "Jelölj be legalább egy jegyzetet.";
         return;
@@ -472,7 +504,7 @@ async function setup() {
         name.focus();
         return;
       }
-      const at = all.findIndex((r) => r.name === d.editing);
+      const at = rename || route.name === d.editing ? all.findIndex((r) => r.name === d.editing) : -1;
       if (at >= 0) all[at] = route;
       else all.push(route);
       const ok = store(SAVED_KEY, all);
@@ -482,7 +514,7 @@ async function setup() {
       const first = ok ? "Elmentve." : "Ez a böngésző nem engedi a mentést, de a link működik.";
       showEditor(`${first} ${copied ? "A linket kimásoltam, küldd el a hallgatóknak." : "Másold ki innen a linket:"}`, url);
       box!.querySelector(".jp-status")?.scrollIntoView({ block: "center" });
-    });
+    }
   }
 
   function savedRow(r: Route): HTMLElement {

@@ -33,13 +33,19 @@
   }
 
   .jp-option {
-    display: block;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
     line-height: 1.5;
     margin: 0.35rem 0;
     cursor: pointer;
 
     input {
-      margin-inline: 0 0.35rem;
+      flex: none;
+      // centred on the first line of the label
+      margin: calc((1.5em - 16px) / 2) 0 0;
+      transform: none;
+      border-color: var(--gray);
       accent-color: var(--secondary);
     }
   }
@@ -60,6 +66,10 @@
     color: var(--light);
     border-radius: 6px;
     padding: 0.35rem 0.8rem;
+
+    &[hidden] {
+      display: none;
+    }
 
     &.jp-btn-secondary {
       background: none;

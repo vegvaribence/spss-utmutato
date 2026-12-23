@@ -1,0 +1,28 @@
+{
+  "name": "spss-note-title",
+  "version": "1.0.0",
+  "description": "Shows one title per note: the numbered file name, with the rest of the note's own heading (usually the English SPSS name) as a small subtitle",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": { "import": "./dist/index.js" },
+    "./components": { "import": "./dist/components/index.js" },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "sideEffects": false,
+  "quartz": {
+    "name": "note-title",
+    "displayName": "NoteTitle",
+    "category": ["transformer", "component"],
+    "version": "1.0.0",
+    "quartzVersion": ">=5.0.0",
+    "dependencies": [],
+    "defaultOrder": 45,
+    "defaultEnabled": false,
+    "defaultOptions": {},
+    "components": {
+      "NoteSubtitle": { "displayName": "NoteSubtitle", "defaultPosition": "beforeBody", "defaultPriority": 12 }
+    }
+  }
+}

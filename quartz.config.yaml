@@ -97,6 +97,36 @@ plugins:
     layout:
       position: left
       priority: 99
+  # one title per note: the note's own heading becomes a small subtitle (before the contents list)
+  - source: ./plugins/note-title
+    enabled: true
+    order: 45
+    layout:
+      position: beforeBody
+      priority: 12
+  # Előző / Következő at the end of every note, following the reader's route when there is one
+  - source: ./plugins/note-nav
+    enabled: true
+    layout:
+      position: afterBody
+      priority: 3
+  # contents list above the graph (priority 10)
+  - source: "@quartz-community/table-of-contents"
+    layout:
+      position: right
+      priority: 7
+  # search after the small buttons, so it gets its own row in the left sidebar
+  - source: "@quartz-community/search"
+    layout:
+      position: left
+      priority: 40
+      group: toolbar
+      groupOptions:
+        grow: true
   # italic note references ("→ 4.5 Likert-adatok és normalitás") become links, on the website only
   - source: ./plugins/note-links
     enabled: true
+layout:
+  sidebars:
+    # the right sidebar scrolls, so the contents list is not squeezed by the graph
+    right: scroll

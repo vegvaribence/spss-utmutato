@@ -11,10 +11,12 @@ You don't need to install Node.js or run any commands: GitHub builds the site fo
 | `content\` | A copy of the vault's notes and `Mellékletek`. **Don't edit here**: edit in Obsidian, then refresh the copy. |
 | `Tartalom frissitese.bat` | Double-click to refresh `content\` from the vault (runs `tartalom-frissitese.ps1`). |
 | `quartz.config.yaml` | Site settings: title, Hungarian language, body font (Atkinson Hyperlegible Next), graph colours, glossary hidden from the graph. |
-| `styles\custom.scss` | Readability CSS: line height and spacing between list items and paragraphs. |
+| `styles\custom.scss` | Look and layout: line height, spacing, box titles, tables, phone layout. |
 | `plugins\graph\` | Quartz's graph plugin (MIT licence) with one change: Obsidian-style folder colours and an exclude list. |
 | `plugins\text-size\` | The A− / A / A+ text size buttons in the left sidebar (remembered in the browser). |
-| `plugins\note-links\` | Turns italic references such as *→ 6.1 Független mintás t-próba* into links, on the website only. The number and the title must match the note's name; if they don't, the text stays plain and the build log on GitHub says so. |
+| `plugins\note-links\` | Turns italic references such as *→ 6.1 Független mintás t-próba* into links, on the website only. The number and the title must match the note's name; if they don't, the text stays plain and the build log on GitHub says so. It also links the tests in the decision trees and tables (home page and 6.0). |
+| `plugins\note-title\` | Shows one title per note: the numbered file name, with the English SPSS name (or whatever else the note's own heading adds) as a small subtitle. |
+| `plugins\note-nav\` | The *Előző / Következő* links at the end of every note. They follow the reader's Útvonaltervező route; without a route they go in number order and skip the optional notes. |
 | `.github\workflows\deploy.yml` | Tells GitHub how to build and publish the site after every push. |
 
 Left out of the website: `Archív`, `Claude outputs`, `Sablonok`, `90 Később`, `.obsidian`, `CLAUDE.md`, review files.

@@ -34,6 +34,149 @@
 .explorer li:has(> a[data-path="Útvonaltervező.md"]),
 .explorer a[data-path="Útvonaltervező.md"] { display: none; }
 
+// Coloured boxes: dark titles, because the box colours are too pale to read as text (2:1 on
+// white). The colour stays in the icon and the frame.
+.callout > .callout-title > .callout-title-inner,
+.callout > .callout-title > .callout-title-inner > p {
+  color: var(--dark);
+}
+.callout > .callout-title > .fold-callout-icon {
+  background-color: var(--darkgray);
+}
+
+// Home page: its own heading is the title, the file name and the date are not needed
+body[data-slug="index"] {
+  .page-header .article-title,
+  .page-header .content-meta {
+    display: none;
+  }
+  article h1:first-of-type {
+    margin-top: 0;
+  }
+}
+
+// Chapter pages have their own ordered list of notes, so hide the automatic one (sorted by date)
+body[data-slug$="/index"]:not([data-slug^="tags"]) .page-listing {
+  display: none;
+}
+
+// Tables: narrower number columns, a wider first column, and a shadow at the edge where a wide
+// table continues (the shadow is covered while that edge is in view)
+.table-container {
+  --cover: var(--light);
+  background:
+    linear-gradient(to right, var(--cover) 30%, transparent) left / 2.5rem 100% no-repeat local,
+    linear-gradient(to left, var(--cover) 30%, transparent) right / 2.5rem 100% no-repeat local,
+    linear-gradient(to right, color-mix(in srgb, var(--dark) 28%, transparent), transparent) left / 0.8rem 100% no-repeat scroll,
+    linear-gradient(to left, color-mix(in srgb, var(--dark) 28%, transparent), transparent) right / 0.8rem 100% no-repeat scroll;
+
+  .callout & {
+    --cover: color-mix(in srgb, var(--color) 6%, var(--light));
+  }
+
+  > table {
+    margin: 1rem 0;
+
+    th,
+    td {
+      min-width: 3rem;
+    }
+    th:first-child,
+    td:first-child {
+      min-width: 10rem;
+    }
+  }
+}
+
+// Tests in the decision trees are links
+.tree-link {
+  cursor: pointer;
+
+  text {
+    fill: var(--secondary);
+    text-decoration: underline;
+  }
+  &:hover :is(rect, polygon),
+  &:focus-visible :is(rect, polygon) {
+    stroke: var(--secondary);
+    stroke-width: 2.5px;
+  }
+}
+
+// Left toolbar: small buttons in the first row, search below them. Rows may wrap, so the
+// text-size buttons can't slide over the note when the text is enlarged.
+.page > #quartz-body .sidebar.left > .flex-component {
+  flex-wrap: wrap !important; // the row's own nowrap is an inline style
+
+  @media all and (min-width: 801px) {
+    > :has(> .search) {
+      flex-basis: 100% !important;
+    }
+  }
+}
+.textsize-btn {
+  white-space: nowrap;
+}
+
+// Útvonaltervező box: with enlarged text the icon moves above the text instead of pushing it out
+.sidebar .planner-link {
+  box-sizing: border-box;
+  flex-wrap: wrap;
+
+  .planner-link-text {
+    flex: 1 1 8rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+// Below 1200 px the right sidebar comes after the note: one block under the other, full width
+@media all and (max-width: 1200px) {
+  .page > #quartz-body .sidebar.right {
+    flex-flow: column nowrap;
+
+    > * {
+      flex: none;
+      width: 100%;
+    }
+  }
+}
+
+// Phones: no graph, and a header row that keeps its size when the text is enlarged
+@media all and (max-width: 800px) {
+  .page > #quartz-body .sidebar.right > .graph {
+    display: none;
+  }
+  .page > #quartz-body .sidebar.left > .flex-component {
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+    min-width: 0;
+
+    > :has(> .search) {
+      min-width: 0;
+    }
+    .search-button {
+      min-width: 0;
+      font-size: 16px;
+
+      p {
+        font-size: 16px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+    }
+    .textsize-btn {
+      font-size: 14px;
+      padding: 0 4px;
+
+      &.textsize-big {
+        font-size: 17px;
+      }
+    }
+  }
+}
+
 // Phones: the long site title broke into five lines and the header covered a quarter of the
 // screen. The house icon already leads home, so hide the title and keep the header to one row.
 @media all and (max-width: 600px) {

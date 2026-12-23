@@ -1,0 +1,28 @@
+{
+  "name": "spss-note-nav",
+  "version": "1.0.0",
+  "description": "Előző / Következő links at the end of every note; they follow the reader's Útvonaltervező route when there is one",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": { "import": "./dist/index.js" },
+    "./components": { "import": "./dist/components/index.js" },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "sideEffects": false,
+  "quartz": {
+    "name": "note-nav",
+    "displayName": "NoteNav",
+    "category": "component",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.0.0",
+    "dependencies": [],
+    "defaultOrder": 50,
+    "defaultEnabled": false,
+    "defaultOptions": {},
+    "components": {
+      "NoteNav": { "displayName": "NoteNav", "defaultPosition": "afterBody", "defaultPriority": 3 }
+    }
+  }
+}
