@@ -97,3 +97,6 @@ plugins:
     layout:
       position: left
       priority: 99
+  # italic note references ("→ 4.5 Likert-adatok és normalitás") become links, on the website only
+  - source: ./plugins/note-links
+    enabled: true

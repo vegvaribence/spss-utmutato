@@ -33,3 +33,16 @@
 /* Útvonaltervező has its own box above the graph, so hide it from the file list */
 .explorer li:has(> a[data-path="Útvonaltervező.md"]),
 .explorer a[data-path="Útvonaltervező.md"] { display: none; }
+
+// Phones: the long site title broke into five lines and the header covered a quarter of the
+// screen. The house icon already leads home, so hide the title and keep the header to one row.
+@media all and (max-width: 600px) {
+  .page .sidebar.left {
+    .page-title {
+      display: none;
+    }
+    button {
+      white-space: nowrap;
+    }
+  }
+}

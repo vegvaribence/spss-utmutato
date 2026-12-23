@@ -14,6 +14,7 @@ You don't need to install Node.js or run any commands: GitHub builds the site fo
 | `styles\custom.scss` | Readability CSS: line height and spacing between list items and paragraphs. |
 | `plugins\graph\` | Quartz's graph plugin (MIT licence) with one change: Obsidian-style folder colours and an exclude list. |
 | `plugins\text-size\` | The A− / A / A+ text size buttons in the left sidebar (remembered in the browser). |
+| `plugins\note-links\` | Turns italic references such as *→ 6.1 Független mintás t-próba* into links, on the website only. The number and the title must match the note's name; if they don't, the text stays plain and the build log on GitHub says so. |
 | `.github\workflows\deploy.yml` | Tells GitHub how to build and publish the site after every push. |
 
 Left out of the website: `Archív`, `Claude outputs`, `Sablonok`, `90 Később`, `.obsidian`, `CLAUDE.md`, review files.

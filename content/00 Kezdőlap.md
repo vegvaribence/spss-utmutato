@@ -14,7 +14,7 @@ Ez az útmutató végigvezet azon, hogyan jutsz el egy **Google Forms** vagy **M
 > Ha a kurzusod mást kér (például csak kereszttáblát, vagy Excelben készíted a leíró statisztikát), az [[Útvonaltervező]] összeállítja a neked szóló jegyzetlistát.
 
 > [!tip] Hogyan használd?
-> - A kék, aláhúzott szavak **linkek**: kattints rájuk, és az adott jegyzethez jutsz.
+> - A kék szavak **linkek**: kattints rájuk, és az adott jegyzethez jutsz.
 > - Ha a Ctrl lenyomása mellett egy linkre viszed az egeret, előnézetben is megnézheted.
 > - Minden elemzés-jegyzet ugyanazt a szerkezetet követi: *Mikor használd? → Előfeltételek → Hipotézisek → SPSS lépései → Az output olvasása → Hogyan írd le? → Gyakori hibák*.
 > - A lenyitható **🔬 Mélyebben** dobozokban a módszertani háttér és a szakirodalmi vita van, forrásokkal. A szakdolgozathoz nem kell elolvasnod őket, de a TDK-hoz és a konzulensi egyeztetéshez hasznosak.

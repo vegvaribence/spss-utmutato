@@ -1,0 +1,24 @@
+{
+  "name": "spss-note-links",
+  "version": "1.0.0",
+  "description": "Turns italic note references (6.1 Független mintás t-próba) into links, on the website only",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": { "import": "./dist/index.js" },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "sideEffects": false,
+  "quartz": {
+    "name": "note-links",
+    "displayName": "NoteLinks",
+    "category": "transformer",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.0.0",
+    "dependencies": [],
+    "defaultOrder": 95,
+    "defaultEnabled": false,
+    "defaultOptions": {}
+  }
+}
