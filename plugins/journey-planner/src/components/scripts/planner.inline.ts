@@ -17,7 +17,7 @@ const GROUPS: Group[] = [
   {
     title: "Kérdőív és adatexport",
     options: [
-      { code: "tervez", label: "Még most tervezem a kérdőívet", notes: ["1.1"] },
+      { code: "tervez", label: "Még most tervezem a kérdőívet", notes: ["1.1", "1.1.1"] },
       { code: "gf", label: "Google Forms kérdőívem van", notes: ["1.2"] },
       { code: "ms", label: "Microsoft Forms kérdőívem van", notes: ["1.3"] },
       { code: "tobb", label: "Van többválaszos kérdésem (több válasz is bejelölhető)", notes: ["2.4"] },
