@@ -1,0 +1,28 @@
+{
+  "name": "spss-image-zoom",
+  "version": "1.0.0",
+  "description": "Opens the pictures and diagrams of a note enlarged, on a click or a tap",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": { "import": "./dist/index.js" },
+    "./components": { "import": "./dist/components/index.js" },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "sideEffects": false,
+  "quartz": {
+    "name": "image-zoom",
+    "displayName": "ImageZoom",
+    "category": "component",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.0.0",
+    "dependencies": [],
+    "defaultOrder": 50,
+    "defaultEnabled": false,
+    "defaultOptions": {},
+    "components": {
+      "ImageZoom": { "displayName": "ImageZoom", "defaultPosition": "afterBody", "defaultPriority": 90 }
+    }
+  }
+}

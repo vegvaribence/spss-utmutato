@@ -4,8 +4,8 @@
 }
 
 // A named route has its own heading, and the editor its own text: the planner's intro only confuses there
-.center:has(.journey-planner[data-mode="route"]) article .el-p,
-.center:has(.journey-planner[data-mode="editor"]) article .el-p {
+.center:has(.journey-planner[data-mode="route"]) article :is(.el-p, .callout),
+.center:has(.journey-planner[data-mode="editor"]) article :is(.el-p, .callout) {
   display: none;
 }
 

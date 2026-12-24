@@ -3,12 +3,21 @@
 // ("📊 Független mintás t-próba (Independent-Samples T Test)"). This plugin removes that first
 // heading, before the contents list is made, and keeps what it adds to the title as a subtitle
 // ("Independent-Samples T Test"). The notes in the vault don't change.
-// The home page keeps its own heading; there styles/custom.scss hides the file name instead.
+// The home page keeps its own heading; there styles/custom.scss hides the file name instead. The
+// homeTitle option replaces the file name ("00 Kezdőlap") in the browser tab, in shared links and in
+// the file list.
+// The titles option renames other notes on the website in the same way; a link that shows the old
+// name shows the new one.
+// Boxes meant only for readers in Obsidian (> [!utvonal-obsidian]) are left out of the website, so
+// the search doesn't find them either.
 
 export { NoteSubtitle } from "./components/index.js";
 
 const textOf = (n) => n.value ?? (n.children ?? []).map(textOf).join("");
 const plain = (s) => s.normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+
+// (Quartz has already turned the boxes into callouts at this point)
+const isObsidianOnly = (n) => n.data?.hProperties?.["data-callout"] === "utvonal-obsidian";
 
 export function subtitleOf(title, heading) {
   // without the emoji (also "6️⃣") at the start of the heading, and the number of the title
@@ -22,16 +31,30 @@ export function subtitleOf(title, heading) {
   return sub.charAt(0).toUpperCase() + sub.slice(1);
 }
 
-export const NoteTitle = () => ({
+function renameLinks(node, titles) {
+  for (const child of node.children ?? []) {
+    if (node.type === "link" && child.type === "text") child.value = titles[child.value] ?? child.value;
+    renameLinks(child, titles);
+  }
+}
+
+export const NoteTitle = ({ homeTitle, titles = {} } = {}) => ({
   name: "NoteTitle",
   markdownPlugins() {
     return [
       () => (tree, file) => {
-        if (file.data.slug === "index") return;
+        tree.children = tree.children.filter((n) => !isObsidianOnly(n));
+        if (file.data.slug === "index") {
+          if (homeTitle) file.data.frontmatter.title = homeTitle;
+          return;
+        }
+        renameLinks(tree, titles);
+        const data = file.data.frontmatter;
+        if (data) data.title = titles[data.title] ?? data.title;
         const at = tree.children.findIndex((n) => !["yaml", "toml"].includes(n.type));
         const h = tree.children[at];
         if (h?.type !== "heading" || h.depth !== 1) return;
-        const title = file.data.frontmatter?.title ?? "";
+        const title = data?.title ?? "";
         file.data.noteSubtitle = subtitleOf(title, textOf(h));
         tree.children.splice(at, 1);
       },

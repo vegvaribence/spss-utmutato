@@ -30,9 +30,11 @@
   opacity: 0.55;
 }
 
-/* Útvonaltervező has its own box above the graph, so hide it from the file list */
-.explorer li:has(> a[data-path="Útvonaltervező.md"]),
-.explorer a[data-path="Útvonaltervező.md"] { display: none; }
+// Diagrams: the site's own font instead of the code font
+.page .mermaid,
+.zoom-viewer .mermaid-content {
+  --pele-font: var(--bodyFont);
+}
 
 // Coloured boxes: dark titles, because the box colours are too pale to read as text (2:1 on
 // white). The colour stays in the icon and the frame.
@@ -52,6 +54,57 @@ body[data-slug="index"] {
   }
   article h1:first-of-type {
     margin-top: 0;
+  }
+}
+
+// Home page: the one place to start
+.home-start a.internal {
+  display: inline-block;
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 0.4rem 0;
+  padding: 1rem 1.8rem;
+  border-radius: 10px;
+  background: var(--secondary);
+  color: var(--light);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.4;
+
+  &:hover,
+  &:focus-visible {
+    background: color-mix(in srgb, var(--secondary) 85%, var(--dark));
+    color: var(--light);
+  }
+}
+@media all and (max-width: 600px) {
+  .home-start a.internal {
+    display: block;
+    text-align: center;
+  }
+}
+
+// Home page: the two most used places as buttons under the introduction
+.home-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+
+  a.internal {
+    flex: 1 1 15rem;
+    box-sizing: border-box;
+    padding: 0.8rem 1rem;
+    border: 2px solid var(--secondary);
+    border-radius: 8px;
+    background: var(--light);
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+
+    &:hover,
+    &:focus-visible {
+      background: var(--highlight);
+    }
   }
 }
 

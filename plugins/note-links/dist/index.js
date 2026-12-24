@@ -1,7 +1,9 @@
 // Website only: turns note references written in italics, such as
 //   *6.1 Független mintás t-próba*  or  *6.1*
-// into links, plus the note numbers in the "Kezdd itt" box of the home page, and the names of the
-// tests in the decision trees and decision tables (home page and 6.0).
+// into links, plus the note numbers in the "legrövidebb út" box of the home page, and the names of the
+// tests in the decision trees and decision tables (home page and 6.0). A paragraph of the home page
+// that holds nothing but links gets a class, so styles/custom.scss can show the links as buttons; a
+// paragraph with a single link becomes the one big start button.
 // The notes in the vault stay plain text, so the Obsidian graph does not change. This plugin
 // runs after Quartz has collected the links, so the website's graph and backlinks don't
 // change either. A reference whose title doesn't match a note stays plain text and is
@@ -42,9 +44,16 @@ function linkNumbers(value, notes, from) {
     });
 }
 
+const isLinkRow = (n) =>
+  n.tagName === "p" &&
+  n.children.filter((c) => c.tagName === "a").length > 1 &&
+  n.children.every((c) => c.tagName === "a" || (c.type === "text" && /^[\s·]*$/.test(c.value)));
+
+const isLinkAlone = (n) => n.tagName === "p" && n.children.length === 1 && n.children[0].tagName === "a";
+
 const isRouteBox = (n) =>
   (n.properties?.dataCallout ?? n.properties?.["data-callout"]) !== undefined &&
-  textOf(n).includes("Kezdd itt");
+  textOf(n).includes("legrövidebb út");
 
 function linkRoute(node, notes, from) {
   node.children = node.children.flatMap((c) => {
@@ -159,6 +168,15 @@ export const NoteLinks = () => ({
           for (const child of node.children ?? []) {
             if (decision && child.tagName === "td") linkTests(child, notes, from);
             if (["a", "code", "pre"].includes(child.tagName)) continue;
+            if (from === "index" && isLinkAlone(child)) {
+              child.properties.className = ["home-start"];
+              continue;
+            }
+            if (from === "index" && isLinkRow(child)) {
+              child.properties.className = ["home-buttons"];
+              child.children = child.children.filter((c) => c.tagName === "a");
+              continue;
+            }
             if (child.tagName === "em") {
               const text = textOf(child).trim();
               const m = text.match(REFERENCE);

@@ -73,6 +73,8 @@ const script = `
         localStorage.removeItem(FOLLOW_KEY);
       } catch {}
       nav.replaceChildren(...original);
+      document.querySelector(".route-bar")?.remove();
+      document.dispatchEvent(new CustomEvent("spss-route-left"));
     });
     head.append("🧭 ", name, " · " + place, leave);
 
@@ -88,6 +90,29 @@ const script = `
     add("prev", "← Előző", prev);
     add("next", "Következő →", next);
     nav.replaceChildren(head, links);
+
+    // the same at the top of the note: the place in the route and the next note
+    document.querySelector(".route-bar")?.remove();
+    if (at < 0) return;
+    const bar = make("div", "route-bar");
+    const label = make("a", "", route.name || "A te útvonalad");
+    label.href = name.href;
+    const count = make("span", "route-bar-place", at + 1 + "/" + list.length);
+    const meter = make("div", "route-bar-meter");
+    meter.setAttribute("aria-hidden", "true");
+    meter.append(make("i"));
+    meter.firstChild.style.width = ((at + 1) / list.length) * 100 + "%";
+    const text = make("p");
+    text.append("🧭 ", label, " · ", count);
+    bar.append(text);
+    if (next) {
+      const go = make("a", "route-bar-next", "Következő →");
+      go.href = base + "/" + pages.get(next).slug;
+      go.title = pages.get(next).title;
+      bar.append(go);
+    }
+    bar.append(meter);
+    document.querySelector(".center > .page-header")?.prepend(bar);
   }
   document.addEventListener("nav", () => void setup());
 })();
@@ -118,6 +143,39 @@ const css = `
   font-size: 0.85rem;
   text-decoration: underline;
   cursor: pointer;
+}
+.route-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin: 0 0 1.5rem;
+}
+.route-bar p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.route-bar-place {
+  font-weight: 700;
+  color: var(--dark);
+}
+.route-bar-next {
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--secondary);
+  border-radius: 8px;
+}
+.route-bar-meter {
+  flex: 0 0 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--lightgray);
+  overflow: hidden;
+}
+.route-bar-meter i {
+  display: block;
+  height: 100%;
+  background: var(--secondary);
 }
 .note-nav-links {
   display: grid;

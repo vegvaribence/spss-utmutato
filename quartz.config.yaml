@@ -5,6 +5,8 @@
 extends: default
 configuration:
   pageTitle: SPSS útmutató
+  # after the title of the note in the browser tab and in shared links
+  pageTitleSuffix: " – SPSS útmutató"
   locale: hu-HU
   baseUrl: example.github.io/spss-utmutato
   analytics: null
@@ -91,6 +93,35 @@ plugins:
     layout:
       position: right
       priority: 5
+  # the menu: the home page and the Útvonaltervező first, then the chapters
+  - source: "@quartz-community/explorer"
+    options:
+      title: Tartalom
+      sort:
+        - { by: folder, direction: desc }
+        - title
+  # pictures and diagrams open enlarged on a click or a tap
+  - source: ./plugins/image-zoom
+    enabled: true
+    layout:
+      position: afterBody
+      priority: 90
+  # a calmer page: menu, graph and contents list tucked away on the home page and on a route
+  - source: ./plugins/calm-view
+    enabled: true
+    layout:
+      position: afterBody
+      priority: 91
+  # who made the site and where to report mistakes, at the end of every page. Fill in the text
+  # between the quotation marks; what is left empty does not show on the site.
+  - source: ./plugins/site-credit
+    enabled: true
+    options:
+      name: "Végvári Bence"
+      email: "vegvari.bence@uni-mate.hu"
+    layout:
+      position: afterBody
+      priority: 80
   # folds optional sub-notes (4.2.1, 6.1.1 …) under their parent note in the file list
   - source: ./plugins/subnote-fold
     enabled: true
@@ -101,6 +132,12 @@ plugins:
   - source: ./plugins/note-title
     enabled: true
     order: 45
+    options:
+      # the home page in the browser tab, in shared links and in the file list
+      homeTitle: Kezdőlap
+      # other names on the website; the folders and addresses stay the same
+      titles:
+        06 Elemzések: 06 Hipotézisvizsgálat
     layout:
       position: beforeBody
       priority: 12
@@ -115,6 +152,13 @@ plugins:
     layout:
       position: right
       priority: 7
+  # "Ezen az oldalon": the contents list as a floating button where the right sidebar is not beside
+  # the note (tablets, phones, half-width windows)
+  - source: ./plugins/narrow-toc
+    enabled: true
+    layout:
+      position: beforeBody
+      priority: 14
   # search after the small buttons, so it gets its own row in the left sidebar
   - source: "@quartz-community/search"
     layout:

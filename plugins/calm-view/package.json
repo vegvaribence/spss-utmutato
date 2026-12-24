@@ -1,0 +1,28 @@
+{
+  "name": "spss-calm-view",
+  "version": "1.0.0",
+  "description": "Tucks the menu, the graph and the contents list away on the home page and while the reader follows a route; one click opens them again",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": { "import": "./dist/index.js" },
+    "./components": { "import": "./dist/components/index.js" },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "sideEffects": false,
+  "quartz": {
+    "name": "calm-view",
+    "displayName": "CalmView",
+    "category": "component",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.0.0",
+    "dependencies": [],
+    "defaultOrder": 50,
+    "defaultEnabled": false,
+    "defaultOptions": {},
+    "components": {
+      "CalmView": { "displayName": "CalmView", "defaultPosition": "afterBody", "defaultPriority": 91 }
+    }
+  }
+}

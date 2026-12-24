@@ -115,17 +115,31 @@ function notesFor(codes: string[]): string[] {
   return Array.from(set).sort(compareNumbers);
 }
 
-type Page = { slug: string; title: string };
+type Entry = { title?: string; content?: string };
+type Page = { slug: string; title: string; minutes: number };
 
-function pageIndex(index: Record<string, { title?: string }>): Map<string, Page> {
+const WORDS_PER_MINUTE = 200; // as in the reading time at the top of every note
+
+function pageIndex(index: Record<string, Entry>): Map<string, Page> {
   // note number ("6.1") -> page, from titles like "6.1 Független mintás t-próba"
   const map = new Map<string, Page>();
   for (const slug in index) {
     const title = index[slug]?.title ?? "";
     const m = /^(\d+(?:\.\d+)+)\s/.exec(title);
-    if (m && !map.has(m[1]!)) map.set(m[1]!, { slug, title });
+    if (!m || map.has(m[1]!)) continue;
+    const words = (index[slug]?.content ?? "").split(/\s+/).filter(Boolean).length;
+    map.set(m[1]!, { slug, title, minutes: words / WORDS_PER_MINUTE });
   }
   return map;
+}
+
+// rounded to five minutes: "kb. 1 óra 35 perc olvasás"
+function readingTime(minutes: number): string {
+  const total = Math.max(5, Math.round(minutes / 5) * 5);
+  const hours = Math.floor(total / 60);
+  const rest = total % 60;
+  const parts = [hours && `${hours} óra`, rest && `${rest} perc`].filter(Boolean);
+  return `kb. ${parts.join(" ")} olvasás`;
 }
 
 function href(slug: string): string {
@@ -196,10 +210,12 @@ async function setup() {
   const box = document.querySelector<HTMLElement>(".journey-planner");
   if (!box) return;
   // fetchData is the content index Quartz loads on every page
-  const index = (await fetchData) as Record<string, { title?: string }>;
+  const index = (await fetchData) as Record<string, Entry>;
   const pages = pageIndex(index);
-  let glossary: Page | undefined;
+  let glossary: Omit<Page, "minutes"> | undefined;
   for (const slug in index) if ((index[slug]?.title ?? "").startsWith("4.0 ")) glossary = { slug, title: index[slug]!.title! };
+
+  const timeFor = (list: string[]) => readingTime(list.reduce((sum, n) => sum + pages.get(n)!.minutes, 0));
 
   // ---- shared: the ordered reading list ----
   function addList(parent: HTMLElement, list: string[], onOpen?: () => void) {
@@ -313,6 +329,7 @@ async function setup() {
       result.innerHTML = "";
       const list = notesFor(codes).filter((n) => pages.has(n));
       result.appendChild(el("h3", undefined, `A te útvonalad: ${list.length} jegyzet, ebben a sorrendben`));
+      result.appendChild(el("p", "jp-time", `⏱️ Összesen ${timeFor(list)}. Nem kell egyszerre végigmenned rajta.`));
       // opening a note from the list starts the route, changing the ticks updates a started one
       const follow = () => void store(FOLLOW_KEY, { name: null, notes: list });
       const current = load(FOLLOW_KEY) as { name?: unknown } | null;
@@ -336,6 +353,7 @@ async function setup() {
     const list = route.notes.filter((n) => pages.has(n));
     box!.appendChild(el("h2", "jp-name", route.name));
     box!.appendChild(el("p", undefined, `Ezt az útvonalat az oktatód állította össze: ${list.length} jegyzet, ebben a sorrendben.`));
+    if (list.length) box!.appendChild(el("p", "jp-time", `⏱️ Összesen ${timeFor(list)}. Nem kell egyszerre végigmenned rajta.`));
     const missing = route.notes.length - list.length;
     if (missing > 0)
       box!.appendChild(el("p", "jp-note", `${missing} jegyzet ebből az útvonalból már nem található az oldalon. Szólj az oktatódnak, hogy frissítse a linket.`));

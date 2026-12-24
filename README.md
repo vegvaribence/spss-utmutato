@@ -16,6 +16,10 @@ You don't need to install Node.js or run any commands: GitHub builds the site fo
 | `plugins\text-size\` | The A− / A / A+ text size buttons in the left sidebar (remembered in the browser). |
 | `plugins\note-links\` | Turns italic references such as *→ 6.1 Független mintás t-próba* into links, on the website only. The number and the title must match the note's name; if they don't, the text stays plain and the build log on GitHub says so. It also links the tests in the decision trees and tables (home page and 6.0). |
 | `plugins\note-title\` | Shows one title per note: the numbered file name, with the English SPSS name (or whatever else the note's own heading adds) as a small subtitle. |
+| `plugins\calm-view\` | Tucks away the menu, the graph and the contents list while the reader follows a route (on the home page only the right side). A button opens them again. |
+| `plugins\image-zoom\` | Opens pictures and diagrams enlarged on a click or a tap. |
+| `plugins\site-credit\` | The author's name and an address for reporting mistakes at the end of every page. Fill in `name` and `email` under `site-credit` in `quartz.config.yaml`; what is empty does not show. |
+| `plugins\narrow-toc\` | The floating *☰ Ezen az oldalon* button: the contents list on screens narrower than 1200 px, where the one in the right sidebar is not shown. |
 | `plugins\note-nav\` | The *Előző / Következő* links at the end of every note. They follow the reader's Útvonaltervező route; without a route they go in number order and skip the optional notes. |
 | `.github\workflows\deploy.yml` | Tells GitHub how to build and publish the site after every push. |
 

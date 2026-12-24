@@ -1,0 +1,28 @@
+{
+  "name": "spss-narrow-toc",
+  "version": "1.0.0",
+  "description": "Contents list as a floating button on screens where the right sidebar is not beside the note",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": { "import": "./dist/index.js" },
+    "./components": { "import": "./dist/components/index.js" },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "sideEffects": false,
+  "quartz": {
+    "name": "narrow-toc",
+    "displayName": "NarrowToc",
+    "category": "component",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.0.0",
+    "dependencies": [],
+    "defaultOrder": 50,
+    "defaultEnabled": false,
+    "defaultOptions": {},
+    "components": {
+      "NarrowToc": { "displayName": "NarrowToc", "defaultPosition": "beforeBody", "defaultPriority": 14 }
+    }
+  }
+}
