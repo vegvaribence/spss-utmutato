@@ -71,6 +71,8 @@ const ACTIVE_KEY = "spss-kapott-utvonal"; // the named route the reader opened l
 // The route the reader is following: the note-nav plugin reads it for the Előző / Következő links.
 // name is null for the reader's own planner list.
 const FOLLOW_KEY = "spss-kovetett-utvonal";
+// The finished sections of each note, written by the section-ticks plugin
+const DONE_KEY = "spss-kesz-reszek";
 const MAX_NAME = 80;
 // -------------------------------------------------------
 
@@ -202,6 +204,13 @@ function routeLink(route: Route): string {
   return `${location.origin}${location.pathname}?nev=${nev}&j=${route.notes.join("-")}`;
 }
 
+// how many sections of the note are ticked: null if none
+function progressOf(n: string): { done: number; of: number } | null {
+  const note = (load(DONE_KEY) as Record<string, { parts?: unknown; of?: unknown }> | null)?.[n];
+  if (!note || !Array.isArray(note.parts) || typeof note.of !== "number" || !note.parts.length) return null;
+  return { done: note.parts.length, of: note.of };
+}
+
 function sameRoute(a: Route, b: Route): boolean {
   return a.name === b.name && a.notes.join() === b.notes.join();
 }
@@ -226,6 +235,21 @@ async function setup() {
       tip.append(a, document.createTextNode("."));
       parent.appendChild(tip);
     }
+    const progress = new Map(list.map((n) => [n, progressOf(n)]));
+    const finished = (n: string) => progress.get(n)?.done === progress.get(n)?.of && progress.get(n) !== null;
+    // only for readers who use the ticks
+    if (list.some((n) => progress.get(n))) {
+      const done = list.filter(finished).length;
+      const line = el("div", "jp-progress");
+      line.appendChild(el("p", undefined, `✓ ${done}/${list.length} jegyzet kész`));
+      const meter = el("div", "jp-meter");
+      meter.setAttribute("aria-hidden", "true");
+      const fill = el("i");
+      fill.style.width = `${(done / list.length) * 100}%`;
+      meter.appendChild(fill);
+      line.appendChild(meter);
+      parent.appendChild(line);
+    }
     const ol = el("ol", "jp-list");
     let lastChapter = "";
     for (const n of list) {
@@ -245,6 +269,12 @@ async function setup() {
         a.addEventListener("auxclick", onOpen); // middle click: new tab
       }
       li.appendChild(a);
+      const at = progress.get(n);
+      if (at) {
+        const all = finished(n);
+        if (all) li.classList.add("jp-done");
+        li.append(" ", el("span", "jp-mark", all ? "✓ kész" : `${at.done}/${at.of} rész`));
+      }
       ol.appendChild(li);
     }
     parent.appendChild(ol);

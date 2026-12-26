@@ -21,6 +21,7 @@ You don't need to install Node.js or run any commands: GitHub builds the site fo
 | `plugins\site-credit\` | The author's name and an address for reporting mistakes at the end of every page. Fill in `name` and `email` under `site-credit` in `quartz.config.yaml`; what is empty does not show. |
 | `plugins\narrow-toc\` | The floating *☰ Ezen az oldalon* button: the contents list on screens narrower than 1200 px, where the one in the right sidebar is not shown. |
 | `plugins\note-nav\` | The *Előző / Következő* links at the end of every note. They follow the reader's Útvonaltervező route; without a route they go in number order and skip the optional notes. |
+| `plugins\section-ticks\` | The *Kész ezzel a résszel* tick at the end of every main section. Ticked sections turn soft green, get a ✓ in the page's contents list and count in the Útvonaltervező list. The ticks stay in the reader's own browser. |
 | `.github\workflows\deploy.yml` | Tells GitHub how to build and publish the site after every push. |
 
 Left out of the website: `Archív`, `Claude outputs`, `Sablonok`, `90 Később`, `.obsidian`, `CLAUDE.md`, review files.

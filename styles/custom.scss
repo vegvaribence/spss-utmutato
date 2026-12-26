@@ -123,8 +123,15 @@ body[data-slug$="/index"]:not([data-slug^="tags"]) .page-listing {
     linear-gradient(to right, color-mix(in srgb, var(--dark) 28%, transparent), transparent) left / 0.8rem 100% no-repeat scroll,
     linear-gradient(to left, color-mix(in srgb, var(--dark) 28%, transparent), transparent) right / 0.8rem 100% no-repeat scroll;
 
+  // in a section ticked as done (section-ticks plugin)
+  .part.done & {
+    --cover: var(--done-tint);
+  }
   .callout & {
     --cover: color-mix(in srgb, var(--color) 6%, var(--light));
+  }
+  .part.done .callout & {
+    --cover: color-mix(in srgb, var(--color) 6%, var(--done-tint));
   }
 
   > table {
@@ -199,6 +206,12 @@ body[data-slug$="/index"]:not([data-slug^="tags"]) .page-listing {
 @media all and (max-width: 800px) {
   .page > #quartz-body .sidebar.right > .graph {
     display: none;
+  }
+  // the header covers the full width, also over the sections ticked as done
+  .page > #quartz-body .sidebar.left {
+    box-shadow:
+      -1rem 0 var(--light),
+      1rem 0 var(--light);
   }
   .page > #quartz-body .sidebar.left > .flex-component {
     flex-wrap: nowrap !important;

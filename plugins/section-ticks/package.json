@@ -1,0 +1,39 @@
+{
+  "name": "spss-section-ticks",
+  "version": "1.0.0",
+  "description": "A tick at the end of every main section of a note; ticked sections turn soft green and count in the Útvonaltervező list",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js"
+    },
+    "./components": {
+      "import": "./dist/components/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "sideEffects": false,
+  "quartz": {
+    "name": "section-ticks",
+    "displayName": "SectionTicks",
+    "category": [
+      "transformer",
+      "component"
+    ],
+    "version": "1.0.0",
+    "quartzVersion": ">=5.0.0",
+    "dependencies": [],
+    "defaultOrder": 96,
+    "defaultEnabled": false,
+    "defaultOptions": {},
+    "components": {
+      "SectionTicks": {
+        "displayName": "SectionTicks",
+        "defaultPosition": "afterBody",
+        "defaultPriority": 92
+      }
+    }
+  }
+}

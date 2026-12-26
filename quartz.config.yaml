@@ -112,6 +112,13 @@ plugins:
     layout:
       position: afterBody
       priority: 91
+  # a tick at the end of every main section; ticked sections turn soft green (this browser only)
+  - source: ./plugins/section-ticks
+    enabled: true
+    order: 96
+    layout:
+      position: afterBody
+      priority: 92
   # who made the site and where to report mistakes, at the end of every page. Fill in the text
   # between the quotation marks; what is left empty does not show on the site.
   - source: ./plugins/site-credit

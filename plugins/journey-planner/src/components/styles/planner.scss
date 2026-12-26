@@ -147,6 +147,42 @@
     color: var(--tertiary);
   }
 
+  // finished notes (the colour --done comes from the section-ticks plugin)
+  .jp-progress {
+    max-width: 32rem;
+
+    p {
+      margin: 1rem 0 0.4rem;
+      color: var(--done);
+      font-weight: 600;
+    }
+  }
+
+  .jp-meter {
+    height: 6px;
+    border-radius: 3px;
+    background: var(--lightgray);
+    overflow: hidden;
+
+    i {
+      display: block;
+      height: 100%;
+      background: var(--done);
+    }
+  }
+
+  .jp-mark {
+    margin-left: 0.4rem;
+    color: var(--darkgray);
+    font-size: 0.85em;
+    white-space: nowrap;
+  }
+
+  .jp-done .jp-mark {
+    color: var(--done);
+    font-weight: 600;
+  }
+
   .jp-list {
     counter-reset: step;
     list-style: none;
